@@ -158,6 +158,13 @@ function App() {
   ]
   const featuredProjects = [
     {
+      title: 'AI-Powered FinOps Data Platform',
+      summary:
+        'Built an enterprise agent and data platform for natural-language analysis of AWS operational and cost data across approximately 8,000 EMR clusters.',
+      tech: 'AWS Lambda, EMR, CloudWatch, PostgreSQL, S3, Microsoft Fabric, OneLake, PySpark, Amazon Bedrock, MCP',
+      featured: true,
+    },
+    {
       title: 'Multimodal Stress Prediction Research',
       summary:
         'Multimodal stress prediction from wearable data using machine learning.',
@@ -166,10 +173,10 @@ function App() {
       featured: true,
     },
     {
-      title: 'Soil Carbon Estimation Using a Dilated Convolutional Network',
+      title: 'Lightweight Soil Carbon and Nitrogen Modeling',
       summary:
-        'PVAMU SOC estimation with Dilated CNN (Prof. Yonghui Wang); improved training with Huber loss + tiered weighting + RobustScaler; low-SOC MAE 0.32 (46% lower).',
-      tech: 'Python, Dilated CNN, Huber Loss, RobustScaler, Tiered Loss Weighting',
+        'Shell USA-funded PVAMU research comparing MobileNet, CNN, PLS, PCA-Ridge, ExtraTrees, and ensemble models, with a reported best R-squared of 0.94.',
+      tech: 'Python, PyTorch, TensorFlow, MobileNet, scikit-learn, Group-Aware Validation',
       featured: true,
     },
     {
@@ -1170,7 +1177,7 @@ function App() {
             </a>
             <div className="brand-copy">
               <strong>Puskar Kafle</strong>
-              <span>Software Engineer</span>
+              <span>Data &amp; AI Engineer</span>
             </div>
           </div>
           <button
@@ -1274,17 +1281,19 @@ function App() {
           <p className="section-label">Overview</p>
           <h2>Professional Summary</h2>
           <p>
-            Results-driven software engineer with strong expertise in AI, data
-            processing, and backend platform engineering. Experienced in ETL
-            design, LLM fine-tuning, RAG pipelines, stock sentiment systems,
-            and real-world machine learning deployment.
+            Data and AI engineer with 4+ years of experience building cloud data
+            pipelines, grounded AI agents, retrieval-augmented applications,
+            machine-learning systems, and production APIs. At Educational Testing
+            Service, built a FinOps platform that connected natural-language
+            questions to validated AWS operational and cost data across
+            approximately 8,000 EMR clusters.
           </p>
           <div className="chips">
             <span>LLM + RAG</span>
+            <span>Agentic AI + MCP</span>
             <span>PySpark ETL</span>
+            <span>AWS + Microsoft Fabric</span>
             <span>FastAPI / Flask</span>
-            <span>NLP + BERT</span>
-            <span>AWS Data Stack</span>
           </div>
         </section>
 
@@ -1320,16 +1329,16 @@ function App() {
           <h2>Core Skills</h2>
           <div className="skills-grid">
             <article>
-              <h3>Machine Learning</h3>
-              <p>PyTorch, TensorFlow, scikit-learn, CNN, RNN, GAN, NLP</p>
+              <h3>AI & Machine Learning</h3>
+              <p>Grounded agents, RAG, MCP, Amazon Bedrock, PyTorch, TensorFlow, scikit-learn, NLP</p>
             </article>
             <article>
               <h3>Data & Backend</h3>
-              <p>PySpark, Pandas, Flask, FastAPI, MongoDB, MySQL</p>
+              <p>Python, SQL, PySpark, PostgreSQL, Pandas, FastAPI, Flask, data validation</p>
             </article>
             <article>
-              <h3>Cloud & Infra</h3>
-              <p>AWS Glue, EC2, S3, ETL pipelines, vector databases</p>
+              <h3>Cloud & Lakehouse</h3>
+              <p>AWS Lambda, EMR, S3, CloudWatch, Glue, Microsoft Fabric, OneLake, Fabric Lakehouse</p>
             </article>
         </div>
         </section>
@@ -1338,8 +1347,8 @@ function App() {
           <p className="section-label">Quick Links</p>
           <h2>Contact</h2>
           <p>
-            Open to software engineering, machine learning, and AI platform
-            opportunities.
+            Open to data engineering, AI engineering, machine learning, and cloud
+            platform opportunities.
           </p>
           <div className="contact-social-icons" aria-label="Social links">
             <a

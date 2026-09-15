@@ -23,7 +23,7 @@ export function SiteHeader({
           </a>
           <div className="brand-copy">
             <strong>Puskar Kafle</strong>
-            <span>Software Engineer</span>
+            <span>Data &amp; AI Engineer</span>
           </div>
         </div>
         <button

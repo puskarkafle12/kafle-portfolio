@@ -4,16 +4,17 @@ export function SummarySection() {
       <p className="section-label">Overview</p>
       <h2>Professional Summary</h2>
       <p>
-        Results-driven software engineer with strong expertise in AI, data processing, and backend platform engineering.
-        Experienced in ETL design, LLM fine-tuning, RAG pipelines, stock sentiment systems, and real-world machine
-        learning deployment.
+        Data and AI engineer with 4+ years of experience building cloud data pipelines, grounded AI agents,
+        retrieval-augmented applications, machine-learning systems, and production APIs. At Educational Testing
+        Service, built a FinOps platform that connected natural-language questions to validated AWS operational and
+        cost data across approximately 8,000 EMR clusters.
       </p>
       <div className="chips">
         <span>LLM + RAG</span>
+        <span>Agentic AI + MCP</span>
         <span>PySpark ETL</span>
+        <span>AWS + Microsoft Fabric</span>
         <span>FastAPI / Flask</span>
-        <span>NLP + BERT</span>
-        <span>AWS Data Stack</span>
       </div>
     </section>
   )

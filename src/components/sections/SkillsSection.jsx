@@ -5,16 +5,16 @@ export function SkillsSection() {
       <h2>Core Skills</h2>
       <div className="skills-grid">
         <article>
-          <h3>Machine Learning</h3>
-          <p>PyTorch, TensorFlow, scikit-learn, CNN, RNN, GAN, NLP</p>
+          <h3>AI & Machine Learning</h3>
+          <p>Grounded agents, RAG, MCP, Amazon Bedrock, PyTorch, TensorFlow, scikit-learn, NLP</p>
         </article>
         <article>
           <h3>Data & Backend</h3>
-          <p>PySpark, Pandas, Flask, FastAPI, MongoDB, MySQL</p>
+          <p>Python, SQL, PySpark, PostgreSQL, Pandas, FastAPI, Flask, data validation</p>
         </article>
         <article>
-          <h3>Cloud & Infra</h3>
-          <p>AWS Glue, EC2, S3, ETL pipelines, vector databases</p>
+          <h3>Cloud & Lakehouse</h3>
+          <p>AWS Lambda, EMR, S3, CloudWatch, Glue, Microsoft Fabric, OneLake, Fabric Lakehouse</p>
         </article>
       </div>
     </section>

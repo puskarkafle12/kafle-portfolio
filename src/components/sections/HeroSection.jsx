@@ -10,8 +10,8 @@ export function HeroSection({ theme }) {
       <p className="eyebrow">Professional Portfolio</p>
       <h1>Puskar Kafle</h1>
       <p className="lead">
-        Software Engineer and AI practitioner building production-grade data systems, machine learning workflows, and
-        scalable backend services.
+        Data and AI engineer building trustworthy agents, production-grade cloud data platforms, machine-learning
+        workflows, and scalable backend services.
       </p>
       <div className="contact-strip">
         <span>Prairie View, TX</span>
@@ -36,8 +36,8 @@ export function HeroSection({ theme }) {
           <p>Professional software development experience</p>
         </article>
         <article>
-          <h3>AI + Data</h3>
-          <p>Production ML, ETL, NLP, and backend automation</p>
+          <h3>8,000 Clusters</h3>
+          <p>Production EMR operations and cost data engineered for analytics and AI</p>
         </article>
         <article>
           <h3>Global Work</h3>
