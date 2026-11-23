@@ -1227,6 +1227,7 @@ function App() {
             >
               Skills
             </a>
+            <a href="/blog/" onClick={() => setMenuOpen(false)}>Blog</a>
             <a
               href={LINKEDIN_URL}
               target="_blank"
