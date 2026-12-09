@@ -130,13 +130,64 @@ function Explorer() {
     </aside>
   );
 }
+const highlights = [
+  [
+    "Soil",
+    "soil-models",
+    "Soil carbon from field spectra",
+    "R² 0.94",
+    "Reported MobileNet evaluation",
+  ],
+  [
+    "Language",
+    "language-models",
+    "Can language models extrapolate rules?",
+    "OOD",
+    "Out-of-distribution prompts",
+  ],
+  [
+    "Wearables",
+    "wearable-sensing",
+    "Stress prediction from wearable signals",
+    "Seq2Seq",
+    "Sequence-to-sequence modeling",
+  ],
+];
+function ResearchPreview() {
+  const [selected, setSelected] = useState(0);
+  const [, id, title, mark, caption] = highlights[selected];
+  return (
+    <aside className="research-preview" aria-label="Featured research">
+      <small>Featured research</small>
+      <div className="preview-options">
+        {highlights.map(([label], i) => (
+          <button
+            key={label}
+            aria-pressed={selected === i}
+            onClick={() => setSelected(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" key={id} className="preview-content">
+        <div className="research-print">
+          <strong>{mark}</strong>
+          <span>{caption}</span>
+        </div>
+        <h3>{title}</h3>
+        <a href={"#" + id}>View research ↓</a>
+      </div>
+    </aside>
+  );
+}
 function Research() {
   return (
     <section id="research">
       <small>02 / Academic work</small>
       <h2>Research</h2>
       <a href={scholar}>Google Scholar profile ↗</a>
-      <article>
+      <article id="soil-models">
         <small>
           Prairie View A&amp;M University · Ongoing graduate research
         </small>
@@ -148,7 +199,7 @@ function Research() {
           augmentation.
         </p>
       </article>
-      <article>
+      <article id="language-models">
         <small>Texas Tech University · Group report on SSRN</small>
         <h3>
           Rule Extrapolation in Language Models: A Study of Compositional
@@ -160,7 +211,7 @@ function Research() {
         <a href="https://doi.org/10.2139/ssrn.5968414">DOI ↗</a>{" "}
         <a href={citation("u5HHmVD_uO8C")}>Scholar entry ↗</a>
       </article>
-      <article>
+      <article id="wearable-sensing">
         <small>Unpublished manuscript</small>
         <h3>
           Sequence-to-Sequence Modeling for Stress Prediction from Multimodal
@@ -225,6 +276,7 @@ export default function App() {
               Download résumé ↓
             </a>
           </div>
+          <ResearchPreview />
         </section>
         <section id="work">
           <small>01 / Engineering</small>

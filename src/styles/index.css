@@ -425,3 +425,56 @@ summary small {
 .arch .flow p {
   min-height: 70px;
 }
+.research-preview {
+  padding: clamp(18px, 2.2vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  min-width: 0;
+}
+.preview-options {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+}
+.preview-options button {
+  padding: 8px 13px;
+}
+.research-print {
+  display: grid;
+  align-content: end;
+  min-height: 170px;
+  padding: 20px;
+  border-radius: 7px;
+  background-color: var(--bg);
+  background-image: repeating-radial-gradient(
+    ellipse at 110% -90%,
+    transparent 0 12px,
+    color-mix(in srgb, var(--sub) 17%, transparent) 13px,
+    transparent 14px
+  );
+}
+.research-print strong {
+  font:
+    italic clamp(52px, 5vw, 78px)/1 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.research-print span {
+  font-size: 14px;
+  margin-top: 7px;
+}
+.preview-content h3 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  margin: 20px 0 4px;
+}
+#research article[id] {
+  scroll-margin-top: 100px;
+}
+@media (min-width: 851px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 7%;
+  }
+}
