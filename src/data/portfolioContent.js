@@ -84,6 +84,7 @@ export const timelineData = [
     type: 'work',
     title: 'Software Engineer',
     org: 'Deerhold Ltd.',
+    websites: [['Visit Deerhold', 'https://www.deerhold.com/']],
     location: 'Kathmandu, Nepal',
     date: 'Feb 2023 - Aug 2025',
     bullets: [
@@ -112,6 +113,7 @@ export const timelineData = [
     type: 'work',
     title: 'Python/ML Trainer',
     org: 'VS International College, College of Applied Business',
+    websites: [['VS International College', 'https://vsic.edu.np/'], ['College of Applied Business', 'https://www.cab.edu.np/']],
     location: 'Kathmandu, Nepal',
     date: 'Jul 2021 - Aug 2021',
     bullets: [

@@ -12,175 +12,6 @@ const scholar = "https://scholar.google.com/citations?hl=en&user=dfyvng4AAAAJ";
 const citation = (id) =>
   scholar + "&view_op=view_citation&citation_for_view=dfyvng4AAAAJ:" + id;
 
-const pipeline = [
-  ["EventBridge", "A scheduled event or manual request starts the analysis."],
-  [
-    "AWS Lambda",
-    "Lambda collects EMR configuration, step history, CloudWatch activity and pricing. Incremental runs resume from a checkpoint.",
-  ],
-  [
-    "Amazon S3",
-    "Completed records are deduplicated and partitioned. Separate checkpoints track pending and failed work.",
-  ],
-  [
-    "Microsoft Fabric",
-    "A OneLake shortcut exposes the S3 output. A scheduled pipeline runs a notebook to validate records and load the lakehouse.",
-  ],
-  [
-    "Fabric Data Agent",
-    "The agent queries curated lakehouse records for cluster-specific questions.",
-  ],
-];
-const routes = [
-  [
-    "Why did spend rise?",
-    "Cost and spend",
-    "Checks pricing, runtime and cost findings in the curated cluster records.",
-  ],
-  [
-    "Was the cluster idle?",
-    "Cluster operations",
-    "Examines job steps and utilization to explain how much of the runtime involved useful work.",
-  ],
-  [
-    "How could we reduce spend?",
-    "Cost, operations and optimization",
-    "Combines financial and operational findings so the optimization specialist can suggest sizing, scaling or termination changes.",
-  ],
-  [
-    "How does EMR scaling work?",
-    "Official AWS documentation",
-    "Routes general AWS service questions to official documentation.",
-  ],
-];
-function Explorer() {
-  const [mode, setMode] = useState("Agent routing");
-  const [step, setStep] = useState(0);
-  const [question, setQuestion] = useState(0);
-  const routing = mode === "Agent routing";
-  const route = routes[question];
-  return (
-    <aside
-      className="console arch"
-      id="architecture"
-      aria-label="Interactive FinOps architecture"
-    >
-      <h3>FinOps architecture</h3>
-      <div className="switches">
-        {["Agent routing", "Data pipeline"].map((label) => (
-          <button
-            key={label}
-            aria-pressed={mode === label}
-            onClick={() => setMode(label)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      {routing ? (
-        <>
-          <label htmlFor="route-question">Try a question</label>
-          <select
-            id="route-question"
-            value={question}
-            onChange={(e) => setQuestion(Number(e.target.value))}
-          >
-            {routes.map(([label], i) => (
-              <option key={label} value={i}>
-                {label}
-              </option>
-            ))}
-          </select>
-          <div className="flow" aria-live="polite">
-            <div>GitHub Copilot agent</div>
-            <i aria-hidden="true">↓</i>
-            <div>
-              {question === 3
-                ? "AWS knowledge lookup"
-                : "Fabric Data Agent · Lakehouse"}
-            </div>
-            <i aria-hidden="true">↓</i>
-            <strong>{route[1]}</strong>
-            <p>{route[2]}</p>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="chain">
-            {pipeline.map(([label], i) => (
-              <button
-                key={label}
-                onClick={() => setStep(i)}
-                aria-pressed={step === i}
-              >
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="map-info" aria-live="polite">
-            <strong>{pipeline[step][0]}</strong>
-            <p>{pipeline[step][1]}</p>
-          </div>
-          <button onClick={() => setStep((step + 1) % pipeline.length)}>
-            Next component →
-          </button>
-        </>
-      )}
-    </aside>
-  );
-}
-const highlights = [
-  [
-    "Soil",
-    "soil-models",
-    "Soil carbon from field spectra",
-    "R² 0.94",
-    "Reported MobileNet evaluation",
-  ],
-  [
-    "Language",
-    "language-models",
-    "Can language models extrapolate rules?",
-    "OOD",
-    "Out-of-distribution prompts",
-  ],
-  [
-    "Wearables",
-    "wearable-sensing",
-    "Stress prediction from wearable signals",
-    "Seq2Seq",
-    "Sequence-to-sequence modeling",
-  ],
-];
-function ResearchPreview() {
-  const [selected, setSelected] = useState(0);
-  const [, id, title, mark, caption] = highlights[selected];
-  return (
-    <aside className="research-preview" aria-label="Featured research">
-      <small>Featured research</small>
-      <div className="preview-options">
-        {highlights.map(([label], i) => (
-          <button
-            key={label}
-            aria-pressed={selected === i}
-            onClick={() => setSelected(i)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite" key={id} className="preview-content">
-        <div className="research-print">
-          <strong>{mark}</strong>
-          <span>{caption}</span>
-        </div>
-        <h3>{title}</h3>
-        <a href={"#" + id}>View research ↓</a>
-      </div>
-    </aside>
-  );
-}
 function Research() {
   return (
     <section id="research">
@@ -248,7 +79,6 @@ function useReadingPosition() {
         )
         .pop();
       setCurrent(progress >= 0.999 ? "contact" : section?.id || "");
-      header.style.setProperty("--read-progress", String(progress));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -333,7 +163,6 @@ export default function App() {
               Download résumé ↓
             </a>
           </div>
-          <ResearchPreview />
         </section>
         <section id="work">
           <small>01 / Engineering</small>
@@ -363,12 +192,12 @@ export default function App() {
                 </p>
                 <small>{p.tech}</small>
                 <p>
-                  <a href={p.link || (i ? "#research" : "#architecture")}>
+                  <a href={p.link || (i ? "#research" : "#ets-experience")}>
                     {p.link
                       ? "View repository ↗"
                       : i
                         ? "See research ↓"
-                        : "Explore the architecture ↓"}
+                        : "See ETS experience ↓"}
                   </a>
                 </p>
               </details>
@@ -381,50 +210,50 @@ export default function App() {
           <h2>Experience and education</h2>
           {timelineData.map((e) =>
             e.org === "Educational Testing Service (ETS)" ? (
-              <article
-                key={e.org}
-                id="ets-experience"
-                className="ets-experience"
-              >
-                <div>
-                  <small>Global Data &amp; Analytics · Summer 2026</small>
-                  <h3>
+              <details key={e.org} id="ets-experience">
+                <summary>
+                  {e.org}
+                  <small>
+                    {e.title} · {e.date}
+                  </small>
+                </summary>
+                <div className="ets-experience">
+                  <div>
                     <a
                       href="https://www.ets.org/"
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="Educational Testing Service official website (opens in a new tab)"
                     >
-                      {e.org} ↗
+                      Visit ETS ↗
                     </a>
-                  </h3>
-                  <strong>{e.title}</strong>
-                  <p>
-                    When engineers reviewed an Amazon EMR cluster, they had to
-                    piece together what ran, how long it ran, and what it cost.
-                    During my internship, I built a FinOps agent that let them
-                    ask those questions in plain language.
-                  </p>
-                  <p>
-                    I built the AWS collection workflow in Lambda to combine EMR
-                    job history, CloudWatch activity, and pricing. Long runs saved
-                    checkpoints in S3 so processing could resume. I tracked failed
-                    runs separately to keep incomplete records out of the analysis.
-                  </p>
-                  <p>
-                    I connected AWS activity and pricing records to a Microsoft
-                    Fabric lakehouse and built routing for three specialists
-                    covering spend, cluster operations, and optimization.
-                  </p>
-                  <p>
-                    To test the agents, I asked the same question several ways
-                    and checked the answers against the source records. I used
-                    those results to refine retrieval, then demonstrated the
-                    system to engineers and leadership.
-                  </p>
+                    <p>
+                      When engineers reviewed an Amazon EMR cluster, they had to
+                      piece together what ran, how long it ran, and what it
+                      cost. During my internship, I built a FinOps agent that
+                      let them ask those questions in plain language.
+                    </p>
+                    <p>
+                      I built the AWS collection workflow in Lambda to combine
+                      EMR job history, CloudWatch activity, and pricing. Long
+                      runs saved checkpoints in S3 so processing could resume. I
+                      tracked failed runs separately to keep incomplete records
+                      out of the analysis.
+                    </p>
+                    <p>
+                      I connected AWS activity and pricing records to a
+                      Microsoft Fabric lakehouse and built routing for three
+                      specialists covering spend, cluster operations, and
+                      optimization.
+                    </p>
+                    <p>
+                      To test the agents, I asked the same question several ways
+                      and checked the answers against the source records. I used
+                      those results to refine retrieval, then demonstrated the
+                      system to engineers and leadership.
+                    </p>
+                  </div>
                 </div>
-                <Explorer />
-              </article>
+              </details>
             ) : (
               <details key={e.org}>
                 <summary>
@@ -437,6 +266,11 @@ export default function App() {
                   <p key={b}>{b}</p>
                 ))}
                 <small>{e.stack}</small>
+                {e.websites?.map(([label, url]) => (
+                  <a key={url} href={url} target="_blank" rel="noreferrer">
+                    {label} ↗
+                  </a>
+                ))}
               </details>
             ),
           )}
