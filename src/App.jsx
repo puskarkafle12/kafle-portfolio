@@ -55,7 +55,29 @@ function Research() {
     </section>
   );
 }
-const sections = ["Work", "Research", "Experience", "Contact"];
+function TimelineEntry({ e }) {
+  return (
+    <details>
+      <summary>
+        {e.org}
+        <small>
+          {e.title} · {e.date}
+        </small>
+      </summary>
+      {e.bullets.map((b) => (
+        <p key={b}>{b}</p>
+      ))}
+      <small>{e.stack}</small>
+      {e.websites?.map(([label, url]) => (
+        <a key={url} href={url} target="_blank" rel="noreferrer">
+          {label} ↗
+        </a>
+      ))}
+    </details>
+  );
+}
+
+const sections = ["Work", "Research", "Experience", "Education", "Contact"];
 
 function useReadingPosition() {
   const [current, setCurrent] = useState("");
@@ -207,73 +229,73 @@ export default function App() {
         <Research />
         <section id="experience">
           <small>03 / Background</small>
-          <h2>Experience and education</h2>
-          {timelineData.map((e) =>
-            e.org === "Educational Testing Service (ETS)" ? (
-              <details key={e.org} id="ets-experience">
-                <summary>
-                  {e.org}
-                  <small>
-                    {e.title} · {e.date}
-                  </small>
-                </summary>
-                <div className="ets-experience">
-                  <div>
-                    <a
-                      href="https://www.ets.org/"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Visit ETS ↗
-                    </a>
-                    <p>
-                      When engineers reviewed an Amazon EMR cluster, they had to
-                      piece together what ran, how long it ran, and what it
-                      cost. During my internship, I built a FinOps agent that
-                      let them ask those questions in plain language.
-                    </p>
-                    <p>
-                      I built the AWS collection workflow in Lambda to combine
-                      EMR job history, CloudWatch activity, and pricing. Long
-                      runs saved checkpoints in S3 so processing could resume. I
-                      tracked failed runs separately to keep incomplete records
-                      out of the analysis.
-                    </p>
-                    <p>
-                      I connected AWS activity and pricing records to a
-                      Microsoft Fabric lakehouse and built routing for three
-                      specialists covering spend, cluster operations, and
-                      optimization.
-                    </p>
-                    <p>
-                      To test the agents, I asked the same question several ways
-                      and checked the answers against the source records. I used
-                      those results to refine retrieval, then demonstrated the
-                      system to engineers and leadership.
-                    </p>
+          <h2>Experience</h2>
+          {timelineData
+            .filter((e) => e.type === "work")
+            .map((e) =>
+              e.org === "Educational Testing Service (ETS)" ? (
+                <details key={e.org} id="ets-experience">
+                  <summary>
+                    {e.org}
+                    <small>
+                      {e.title} · {e.date}
+                    </small>
+                  </summary>
+                  <div className="ets-experience">
+                    <div>
+                      <a
+                        href="https://www.ets.org/"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Visit ETS ↗
+                      </a>
+                      <p>
+                        When engineers reviewed an Amazon EMR cluster, they had
+                        to piece together what ran, how long it ran, and what it
+                        cost. During my internship, I built a FinOps agent that
+                        let them ask those questions in plain language.
+                      </p>
+                      <p>
+                        I built the AWS collection workflow in Lambda to combine
+                        EMR job history, CloudWatch activity, and pricing. Long
+                        runs saved checkpoints in S3 so processing could resume.
+                        I tracked failed runs separately to keep incomplete
+                        records out of the analysis.
+                      </p>
+                      <p>
+                        I connected AWS activity and pricing records to a
+                        Microsoft Fabric lakehouse and built routing for three
+                        specialists covering spend, cluster operations, and
+                        optimization.
+                      </p>
+                      <p>
+                        To test the agents, I asked the same question several
+                        ways and checked the answers against the source records.
+                        I used those results to refine retrieval, then
+                        demonstrated the system to engineers and leadership.
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </details>
-            ) : (
-              <details key={e.org}>
-                <summary>
-                  {e.org}
-                  <small>
-                    {e.title} · {e.date}
-                  </small>
-                </summary>
-                {e.bullets.map((b) => (
-                  <p key={b}>{b}</p>
-                ))}
-                <small>{e.stack}</small>
-                {e.websites?.map(([label, url]) => (
-                  <a key={url} href={url} target="_blank" rel="noreferrer">
-                    {label} ↗
-                  </a>
-                ))}
-              </details>
-            ),
-          )}
+                </details>
+              ) : (
+                <TimelineEntry key={e.org} e={e} />
+              ),
+            )}
+        </section>
+        <section id="education">
+          <h2>Education</h2>
+          {timelineData
+            .filter((e) => e.type === "education")
+            .map((e) => (
+              <TimelineEntry key={e.org} e={e} />
+            ))}
+          <h3>Professional credential</h3>
+          {timelineData
+            .filter((e) => e.type === "certification")
+            .map((e) => (
+              <TimelineEntry key={e.org} e={e} />
+            ))}
         </section>
         <section id="contact">
           <small>04 / Contact</small>
