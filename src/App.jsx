@@ -180,6 +180,18 @@ export default function App() {
               Download résumé ↓
             </a>
           </div>
+          <aside className="hero-note" aria-labelledby="research-note">
+            <small>Research at Prairie View A&amp;M</small>
+            <h3 id="research-note">
+              What can light tell us <em>about soil?</em>
+            </h3>
+            <p>
+              I train compact neural networks to estimate soil carbon and
+              nitrogen from field spectra. I test how well they generalize by
+              keeping related samples together during validation.
+            </p>
+            <a href="#research">Read my research ↓</a>
+          </aside>
         </section>
         <section id="work">
           <small>01 / Engineering</small>

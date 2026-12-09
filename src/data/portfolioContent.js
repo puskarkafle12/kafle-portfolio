@@ -48,13 +48,6 @@ export const quickContactItems = [
     href: 'mailto:puskarkafle2031@gmail.com',
   },
   {
-    id: 'phone',
-    label: 'Phone',
-    value: '+1 (806) 441-9487',
-    copyValue: '+18064419487',
-    href: 'tel:+18064419487',
-  },
-  {
     id: 'linkedin',
     label: 'LinkedIn',
     value: 'linkedin.com/in/puskarkafle',
