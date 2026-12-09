@@ -322,6 +322,33 @@ summary small {
   font-size: 16px;
   margin: 0 0 12px;
 }
+.hero-principles {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+}
+.hero-principles > div {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 6px 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hero-principles span {
+  grid-row: span 2;
+  color: var(--sub);
+  font:
+    12px "DM Mono",
+    monospace;
+}
+.hero-principles strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.hero-principles p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero-note > * {
     animation: note-arrive 0.55s ease-out backwards;
@@ -332,6 +359,28 @@ summary small {
   .hero-note p,
   .hero-note a {
     animation-delay: 0.2s;
+  }
+  .hero-principles > div {
+    animation: principle-arrive 0.55s ease-out backwards;
+  }
+  .hero-principles > div:nth-child(1) {
+    animation-delay: 0.26s;
+  }
+  .hero-principles > div:nth-child(2) {
+    animation-delay: 0.38s;
+  }
+  .hero-principles > div:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  @keyframes principle-arrive {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
   @keyframes note-arrive {
     from {

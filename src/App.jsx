@@ -180,17 +180,28 @@ export default function App() {
               Download résumé ↓
             </a>
           </div>
-          <aside className="hero-note" aria-labelledby="research-note">
-            <small>Research at Prairie View A&amp;M</small>
-            <h3 id="research-note">
-              What can light tell us <em>about soil?</em>
+          <aside className="hero-note" aria-labelledby="profile-note">
+            <small>How I approach complex systems</small>
+            <h3 id="profile-note">
+              Useful AI starts with <em>trustworthy data.</em>
             </h3>
-            <p>
-              I train compact neural networks to estimate soil carbon and
-              nitrogen from field spectra. I test how well they generalize by
-              keeping related samples together during validation.
-            </p>
-            <a href="#research">Read my research ↓</a>
+            <div className="hero-principles">
+              <div>
+                <span>01</span>
+                <strong>Ground the work</strong>
+                <p>Connect agents to records people can inspect.</p>
+              </div>
+              <div>
+                <span>02</span>
+                <strong>Route the question</strong>
+                <p>Give each specialist a clear responsibility.</p>
+              </div>
+              <div>
+                <span>03</span>
+                <strong>Test the answer</strong>
+                <p>Compare outputs with evidence before they ship.</p>
+              </div>
+            </div>
           </aside>
         </section>
         <section id="work">
