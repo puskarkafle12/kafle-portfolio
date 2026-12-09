@@ -298,173 +298,44 @@ summary small {
   }
 }
 .hero-note {
-  max-width: 540px;
-  justify-self: end;
-  width: 100%;
-}
-.profile-card {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(24px, 4vw, 46px);
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 4px;
-  box-shadow: 16px 16px 0 color-mix(in srgb, var(--line) 70%, transparent);
-}
-.profile-card::after {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  right: -140px;
-  top: -140px;
-  border: 1px solid color-mix(in srgb, var(--bg) 24%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 24px color-mix(in srgb, var(--bg) 5%, transparent),
-    0 0 0 48px color-mix(in srgb, var(--bg) 5%, transparent);
-  pointer-events: none;
-}
-.profile-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  color: color-mix(in srgb, var(--bg) 72%, transparent);
-  font:
-    11px "DM Mono",
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.profile-card-top small {
-  color: inherit;
-}
-.profile-card-top span {
-  font-size: 9px;
-}
-.profile-card h3 {
-  position: relative;
-  z-index: 1;
-  max-width: 10ch;
-  margin: 58px 0 20px;
-  color: var(--bg);
-  font-size: clamp(40px, 4.4vw, 64px);
-  line-height: 0.96;
-}
-.profile-card h3 em {
-  display: block;
-  color: var(--acid, #d8ff4f);
-}
-.profile-summary {
-  position: relative;
-  z-index: 1;
-  max-width: 38ch;
-  margin: 0 0 30px;
-  color: color-mix(in srgb, var(--bg) 78%, transparent);
-  font-size: 15px;
-  line-height: 1.5;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  min-width: 0;
 }
 .hero-note h3 {
-  margin-top: 18px;
+  font-size: clamp(23px, 2.25vw, 32px);
+  margin: 0 0 22px;
 }
-.hero-principles {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--line);
-  margin-top: 24px;
-}
-.hero-principles > div {
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 6px 12px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-}
-.hero-principles span {
-  grid-row: span 2;
-  color: color-mix(in srgb, var(--bg) 60%, transparent);
-  font:
-    12px "DM Mono",
-    monospace;
-}
-.hero-principles strong {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--bg);
-}
-.hero-principles p {
+.hero-note dl {
   margin: 0;
-  color: color-mix(in srgb, var(--bg) 68%, transparent);
-  font-size: 13px;
-  line-height: 1.4;
 }
-.profile-link {
-  position: relative;
-  z-index: 1;
-  margin: 26px 0 0;
-  color: var(--bg);
-  border-bottom: 1px solid color-mix(in srgb, var(--bg) 50%, transparent);
-  font:
-    12px "DM Mono",
-    monospace;
+.hero-note dl > div {
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
 }
-.profile-link span {
-  margin-left: 14px;
+.hero-note dl > div:last-child {
+  padding-bottom: 0;
+}
+.hero-note dt {
+  font-weight: 600;
+}
+.hero-note dd {
+  margin: 5px 0 0;
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.55;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .profile-card {
-    animation: note-arrive 0.55s ease-out backwards;
+  .hero-note dl > div {
+    animation: enter 0.45s ease-out backwards;
   }
-  .profile-card h3 {
-    animation: note-arrive 0.55s ease-out 0.1s backwards;
+  .hero-note dl > div:nth-child(2) {
+    animation-delay: 80ms;
   }
-  .profile-summary {
-    animation: note-arrive 0.55s ease-out 0.18s backwards;
-  }
-  .hero-principles > div {
-    animation: principle-arrive 0.55s ease-out backwards;
-  }
-  .hero-principles > div:nth-child(1) {
-    animation-delay: 0.26s;
-  }
-  .hero-principles > div:nth-child(2) {
-    animation-delay: 0.38s;
-  }
-  .hero-principles > div:nth-child(3) {
-    animation-delay: 0.5s;
-  }
-  .profile-link {
-    animation: note-arrive 0.55s ease-out 0.58s backwards;
-  }
-  @keyframes principle-arrive {
-    from {
-      opacity: 0;
-      transform: translateX(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  @keyframes note-arrive {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-@media (max-width: 850px) {
-  .hero-note {
-    max-width: none;
-    justify-self: stretch;
-  }
-  .profile-card {
-    box-shadow: 8px 8px 0 color-mix(in srgb, var(--line) 70%, transparent);
+  .hero-note dl > div:nth-child(3) {
+    animation-delay: 160ms;
   }
 }
 #ets-experience {
@@ -477,7 +348,7 @@ summary small {
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
-  margin: 0 0 28px;
+  margin: 8px 0 0;
 }
 .employer-links a {
   font-size: 15px;

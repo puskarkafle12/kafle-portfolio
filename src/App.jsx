@@ -77,6 +77,18 @@ function Research() {
     </section>
   );
 }
+function EmployerLinks({ websites }) {
+  if (!websites?.length) return null;
+  return (
+    <div className="employer-links">
+      {websites.map(([label, url]) => (
+        <a key={url} href={url} target="_blank" rel="noreferrer">
+          {label} ↗
+        </a>
+      ))}
+    </div>
+  );
+}
 function TimelineEntry({ e }) {
   return (
     <details>
@@ -90,6 +102,7 @@ function TimelineEntry({ e }) {
         <p key={b}>{b}</p>
       ))}
       <small>{e.stack}</small>
+      <EmployerLinks websites={e.websites} />
     </details>
   );
 }
@@ -199,39 +212,30 @@ export default function App() {
             </a>
           </div>
           <aside className="hero-note" aria-labelledby="profile-note">
-            <div className="profile-card">
-              <div className="profile-card-top">
-                <small>Profile / 01</small>
-                <span>AI · DATA · RESEARCH</span>
+            <h3 id="profile-note">Engineering and research</h3>
+            <dl>
+              <div>
+                <dt>Cloud cost analysis · ETS</dt>
+                <dd>
+                  I built a multi-agent system that explains AWS spending using
+                  cluster data.
+                </dd>
               </div>
-              <h3 id="profile-note">
-                I build systems that make AI <em>accountable.</em>
-              </h3>
-              <p className="profile-summary">
-                I connect data pipelines, models, and decisions so complex work
-                can be inspected and improved.
-              </p>
-              <div className="hero-principles">
-                <div>
-                  <span>01</span>
-                  <strong>Agentic AI</strong>
-                  <p>Grounded multi-agent workflows.</p>
-                </div>
-                <div>
-                  <span>02</span>
-                  <strong>Data engineering</strong>
-                  <p>Cloud pipelines, ETL, and lakehouses.</p>
-                </div>
-                <div>
-                  <span>03</span>
-                  <strong>Research</strong>
-                  <p>Lightweight models and careful evaluation.</p>
-                </div>
+              <div>
+                <dt>Healthcare data · Deerhold</dt>
+                <dd>
+                  I built PySpark pipelines to prepare healthcare records for
+                  backend applications.
+                </dd>
               </div>
-              <a className="profile-link" href="#experience">
-                View experience <span>↘</span>
-              </a>
-            </div>
+              <div>
+                <dt>Drought forecasting · Prairie View A&amp;M</dt>
+                <dd>
+                  My thesis tests how delayed weather data affects drought
+                  warnings across Texas counties.
+                </dd>
+              </div>
+            </dl>
           </aside>
         </section>
         <section id="work">
@@ -278,19 +282,6 @@ export default function App() {
         <section id="experience">
           <small>03 / Background</small>
           <h2>Experience</h2>
-          <div
-            className="employer-links"
-            role="group"
-            aria-label="Visit organizations"
-          >
-            {timelineData
-              .flatMap((entry) => entry.websites ?? [])
-              .map(([label, url]) => (
-                <a key={url} href={url} target="_blank" rel="noreferrer">
-                  {label} ↗
-                </a>
-              ))}
-          </div>
           {timelineData
             .filter((e) => e.type === "work")
             .map((e) =>
@@ -302,6 +293,7 @@ export default function App() {
                       {e.title} · {e.date}
                     </small>
                   </summary>
+                  <EmployerLinks websites={e.websites} />
                   <div className="ets-experience">
                     <div>
                       <p>
