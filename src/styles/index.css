@@ -20,14 +20,6 @@ body {
   color: var(--ink);
   min-height: 100vh;
 }
-.dark {
-  --bg: #101b18;
-  --panel: #193229;
-  color-scheme: dark;
-  --ink: #eff6ee;
-  --sub: #bbd4c8;
-  --line: #456156;
-}
 header,
 main,
 footer {

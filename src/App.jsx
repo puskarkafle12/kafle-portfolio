@@ -118,10 +118,9 @@ function useReadingPosition() {
 export default function App() {
   const { current, headerRef } = useReadingPosition();
   const [open, menu] = useState(false),
-    [filter, set] = useState("All"),
-    [dark, toggle] = useState(false);
+    [filter, set] = useState("All");
   return (
-    <div className={dark ? "page dark" : "page"} id="top">
+    <div className="page" id="top">
       <header
         ref={headerRef}
         onKeyDown={(e) => {
@@ -156,9 +155,6 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <button onClick={() => toggle(!dark)}>
-          {dark ? "Light" : "Dark"} mode
-        </button>
       </header>
       <main>
         <section className="hero" data-enter>
