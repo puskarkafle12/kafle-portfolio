@@ -68,11 +68,6 @@ function TimelineEntry({ e }) {
         <p key={b}>{b}</p>
       ))}
       <small>{e.stack}</small>
-      {e.websites?.map(([label, url]) => (
-        <a key={url} href={url} target="_blank" rel="noreferrer">
-          {label} ↗
-        </a>
-      ))}
     </details>
   );
 }
@@ -230,6 +225,19 @@ export default function App() {
         <section id="experience">
           <small>03 / Background</small>
           <h2>Experience</h2>
+          <div
+            className="employer-links"
+            role="group"
+            aria-label="Visit organizations"
+          >
+            {timelineData
+              .flatMap((entry) => entry.websites ?? [])
+              .map(([label, url]) => (
+                <a key={url} href={url} target="_blank" rel="noreferrer">
+                  {label} ↗
+                </a>
+              ))}
+          </div>
           {timelineData
             .filter((e) => e.type === "work")
             .map((e) =>
@@ -243,13 +251,6 @@ export default function App() {
                   </summary>
                   <div className="ets-experience">
                     <div>
-                      <a
-                        href="https://www.ets.org/"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Visit ETS ↗
-                      </a>
                       <p>
                         When engineers reviewed an Amazon EMR cluster, they had
                         to piece together what ran, how long it ran, and what it

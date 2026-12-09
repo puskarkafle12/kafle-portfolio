@@ -68,6 +68,7 @@ export const timelineData = [
     type: 'work',
     title: 'Data Operations (DataOps) Intern',
     org: 'Educational Testing Service (ETS)',
+    websites: [['Visit Educational Testing Service (ETS)', 'https://www.ets.org/']],
     location: 'Princeton, New Jersey',
     date: 'May 2026 - Aug 2026',
     bullets: [
@@ -100,6 +101,7 @@ export const timelineData = [
     type: 'work',
     title: 'Associate Software Engineer',
     org: 'Suga Inc. Pvt. Ltd.',
+    websites: [['Suga Incorporation on Merojob', 'https://merojob.com/employer/suga-incorporation/services']],
     location: 'Kathmandu, Nepal',
     date: 'Oct 2021 - Jan 2023',
     bullets: [

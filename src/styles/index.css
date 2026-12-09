@@ -315,6 +315,17 @@ summary small {
 .ets-experience {
   max-width: 70ch;
 }
+.employer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0 0 28px;
+}
+.employer-links a {
+  font-size: 15px;
+  margin: 0;
+  text-decoration-thickness: 1px;
+}
 nav a[aria-current="location"] {
   text-decoration: underline;
   text-underline-offset: 7px;
