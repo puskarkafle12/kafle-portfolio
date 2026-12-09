@@ -425,70 +425,8 @@ summary small {
 .arch .flow p {
   min-height: 70px;
 }
-.switches,
-.model-picker {
-  display: flex;
-  gap: 6px;
+.switches {
   flex-wrap: wrap;
-}
-.model-stage {
-  display: grid;
-  place-items: center;
-  height: 230px;
-  overflow: hidden;
-  perspective: 750px;
-  border-radius: 12px;
-  background:
-    radial-gradient(
-      ellipse at 50% 80%,
-      color-mix(in srgb, var(--sub) 18%, transparent),
-      transparent 65%
-    ),
-    var(--bg);
-}
-.model-stack {
-  width: 134px;
-  height: 112px;
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(58deg) rotateZ(var(--angle));
-}
-.model-layer {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--sub);
-  border-radius: 10px;
-  background: linear-gradient(125deg, var(--panel), var(--line));
-  box-shadow: 2px 3px 0 var(--sub);
-  transform: translateZ(var(--height));
-  display: flex;
-  align-items: flex-end;
-  padding: 6px 10px;
-  font: 16px monospace;
-}
-.model-layer.chosen {
-  background: #cfe991;
-  color: #142820;
-  border-color: #52762e;
-  box-shadow:
-    2px 3px 0 #52762e,
-    0 0 18px #85af4744;
-}
-.arch .model-angle {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 15px 0;
-}
-.model-angle input {
-  min-width: 0;
-  flex: 1;
-  accent-color: var(--ink);
-  height: 32px;
-}
-.model-picker button {
-  width: 44px;
-  padding: 6px;
 }
 .ets-experience h3 a {
   margin: 0;
@@ -546,5 +484,41 @@ summary small {
   .hero {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 7%;
+  }
+}
+header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(var(--read-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+nav a[aria-current="location"] {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #research article,
+    #experience .ets-experience,
+    #contact h2 {
+      animation: section-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+    @keyframes section-entry {
+      from {
+        translate: 0 9px;
+      }
+      to {
+        translate: 0 0;
+      }
+    }
   }
 }

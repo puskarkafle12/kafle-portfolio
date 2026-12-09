@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GITHUB_URL, LINKEDIN_URL, RESUME_FILENAME } from "@/config/site.js";
 import {
   featuredProjects,
@@ -53,54 +53,8 @@ const routes = [
     "Routes general AWS service questions to official documentation.",
   ],
 ];
-function PipelineModel({ step, setStep }) {
-  const [angle, rotate] = useState(-28);
-  return (
-    <>
-      <div className="model-stage" aria-hidden="true">
-        <div className="model-stack" style={{ "--angle": angle + "deg" }}>
-          {pipeline.map(([name], i) => (
-            <div
-              key={name}
-              className={"model-layer" + (step === i ? " chosen" : "")}
-              style={{ "--height": (i - 2) * 32 + "px" }}
-            >
-              <span>{i + 1}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <label className="model-angle">
-        Rotate model{" "}
-        <input
-          type="range"
-          min="-75"
-          max="75"
-          value={angle}
-          onChange={(e) => rotate(Number(e.target.value))}
-        />
-      </label>
-      <div className="model-picker" aria-label="Pipeline components">
-        {pipeline.map(([name], i) => (
-          <button
-            key={name}
-            aria-label={name}
-            aria-pressed={step === i}
-            onClick={() => setStep(i)}
-          >
-            {i + 1}
-          </button>
-        ))}
-      </div>
-      <div className="map-info" aria-live="polite">
-        <strong>{pipeline[step][0]}</strong>
-        <p>{pipeline[step][1]}</p>
-      </div>
-    </>
-  );
-}
 function Explorer() {
-  const [mode, setMode] = useState("3D model");
+  const [mode, setMode] = useState("Agent routing");
   const [step, setStep] = useState(0);
   const [question, setQuestion] = useState(0);
   const routing = mode === "Agent routing";
@@ -113,7 +67,7 @@ function Explorer() {
     >
       <h3>FinOps architecture</h3>
       <div className="switches">
-        {["3D model", "Agent routing", "Data pipeline"].map((label) => (
+        {["Agent routing", "Data pipeline"].map((label) => (
           <button
             key={label}
             aria-pressed={mode === label}
@@ -123,9 +77,7 @@ function Explorer() {
           </button>
         ))}
       </div>
-      {mode === "3D model" ? (
-        <PipelineModel step={step} setStep={setStep} />
-      ) : routing ? (
+      {routing ? (
         <>
           <label htmlFor="route-question">Try a question</label>
           <select
@@ -272,13 +224,59 @@ function Research() {
     </section>
   );
 }
+const sections = ["Work", "Research", "Experience", "Contact"];
+
+function useReadingPosition() {
+  const [current, setCurrent] = useState("");
+  const headerRef = useRef(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    const targets = sections.map((name) =>
+      document.getElementById(name.toLowerCase()),
+    );
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0;
+      const threshold =
+        header.offsetHeight + Math.min(140, window.innerHeight * 0.18);
+      const section = targets
+        .filter(
+          (target) => target && target.getBoundingClientRect().top <= threshold,
+        )
+        .pop();
+      setCurrent(progress >= 0.999 ? "contact" : section?.id || "");
+      header.style.setProperty("--read-progress", String(progress));
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.querySelector("main"));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return { current, headerRef };
+}
+
 export default function App() {
+  const { current, headerRef } = useReadingPosition();
   const [open, menu] = useState(false),
     [filter, set] = useState("All"),
     [dark, toggle] = useState(false);
   return (
     <div className={dark ? "page dark" : "page"} id="top">
       <header
+        ref={headerRef}
         onKeyDown={(e) => {
           if (e.key === "Escape") menu(false);
         }}
@@ -288,14 +286,25 @@ export default function App() {
         </a>
         <button
           className="menu"
+          aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
           onClick={() => menu(!open)}
         >
-          Menu
+          {open
+            ? "Close"
+            : sections.find((name) => name.toLowerCase() === current) ||
+              "Menu"}{" "}
+          <span aria-hidden="true">⌄</span>
         </button>
         <nav className={open ? "show" : ""} onClick={() => menu(false)}>
-          {["Work", "Research", "Experience", "Contact"].map((x) => (
-            <a key={x} href={"#" + x.toLowerCase()}>
+          {sections.map((x) => (
+            <a
+              key={x}
+              aria-current={
+                current === x.toLowerCase() ? "location" : undefined
+              }
+              href={"#" + x.toLowerCase()}
+            >
               {x}
             </a>
           ))}
