@@ -30,6 +30,28 @@ function Research() {
           augmentation.
         </p>
       </article>
+      <article id="drought-forecasting">
+        <small>Prairie View A&amp;M University · Thesis research</small>
+        <h3>
+          Drought warnings under delayed weather data and geographic shift
+        </h3>
+        <p>
+          I’m studying rapid drought worsening across Texas county-week records
+          using U.S. Drought Monitor severity and NASA POWER weather inputs. The
+          current panel covers 254 counties from 2000 through 2025.
+        </p>
+        <p>
+          My experiments test how weather-data age and transfer to unseen
+          western counties affect warning quality, calibration, and false
+          positives. I use blocked time and geographic evaluation, persistence
+          and logistic baselines, boosted trees, ordinal losses, and uncertainty
+          intervals.
+        </p>
+        <small>
+          Exploratory thesis evidence · 171 model/configuration evaluations · 5
+          integrity tests passed
+        </small>
+      </article>
       <article id="language-models">
         <small>Texas Tech University · Group report on SSRN</small>
         <h3>
