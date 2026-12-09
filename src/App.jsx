@@ -11,71 +11,123 @@ const resumeUrl = () => `${import.meta.env.BASE_URL}${RESUME_FILENAME}`;
 const scholar = "https://scholar.google.com/citations?hl=en&user=dfyvng4AAAAJ";
 const citation = (id) =>
   scholar + "&view_op=view_citation&citation_for_view=dfyvng4AAAAJ:" + id;
-const stages = [
+
+const pipeline = [
+  ["EventBridge", "A scheduled event or manual request starts the analysis."],
   [
-    "Collect",
-    "AWS",
-    "Lambda combines EMR job history, CloudWatch activity and pricing. Long runs resume from checkpoints in S3.",
+    "AWS Lambda",
+    "Lambda collects EMR configuration, step history, CloudWatch activity and pricing. Incremental runs resume from a checkpoint.",
   ],
   [
-    "Validate",
-    "Fabric",
-    "PySpark checks the records in Microsoft Fabric. Failed runs stay separate so agents only query validated results.",
+    "Amazon S3",
+    "Completed records are deduplicated and partitioned. Separate checkpoints track pending and failed work.",
   ],
   [
-    "Route",
-    "Agents",
-    "An orchestrator routes questions about cost and utilization to specialist agents with access to curated data.",
+    "Microsoft Fabric",
+    "A OneLake shortcut exposes the S3 output. A scheduled pipeline runs a notebook to validate records and load the lakehouse.",
   ],
   [
-    "Evaluate",
-    "Evidence",
-    "I tested different ways of asking the same question and checked answers against source records to catch unsupported recommendations.",
+    "Fabric Data Agent",
+    "The agent queries curated lakehouse records for cluster-specific questions.",
+  ],
+];
+const routes = [
+  [
+    "Why did spend rise?",
+    "Cost and spend",
+    "Checks pricing, runtime and cost findings in the curated cluster records.",
+  ],
+  [
+    "Was the cluster idle?",
+    "Cluster operations",
+    "Examines job steps and utilization to explain how much of the runtime involved useful work.",
+  ],
+  [
+    "How could we reduce spend?",
+    "Cost, operations and optimization",
+    "Combines financial and operational findings so the optimization specialist can suggest sizing, scaling or termination changes.",
+  ],
+  [
+    "How does EMR scaling work?",
+    "Official AWS documentation",
+    "Routes general AWS service questions to official documentation.",
   ],
 ];
 function Explorer() {
-  const [step, set] = useState(2);
+  const [mode, setMode] = useState("Agent routing");
+  const [step, setStep] = useState(0);
+  const [question, setQuestion] = useState(0);
+  const routing = mode === "Agent routing";
+  const route = routes[question];
   return (
-    <div className="console">
-      <div className="bar">
-        ETS / FinOps agent <span>Architecture</span>
-      </div>
-      <svg viewBox="0 0 480 195" aria-hidden="true">
-        {Array.from({ length: 45 }, (_, i) => {
-          const y = 12 + i * 3.9;
-          return (
-            <path
-              key={i}
-              d={`M0 ${y} C110 ${y},125 ${190 - y},240 98 S370 ${y + 60 * Math.sin(i / 9 + step)},480 ${y}`}
-              stroke={i % 6 ? "#a2e5bd" : "#dbff57"}
-              fill="none"
-              opacity={0.3 + i / 75}
-            />
-          );
-        })}
-        <circle cx="240" cy="98" r="9" fill="#dbff57" />
-      </svg>
-      <div
-        className="steps"
-        role="group"
-        aria-label="Explore the agent workflow"
-      >
-        {stages.map(([title], i) => (
-          <button key={title} aria-pressed={step === i} onClick={() => set(i)}>
-            0{i + 1}
-            <br />
-            {title}
+    <aside
+      className="console arch"
+      id="architecture"
+      aria-label="Interactive FinOps architecture"
+    >
+      <h3>FinOps architecture</h3>
+      <div className="switches">
+        {["Agent routing", "Data pipeline"].map((label) => (
+          <button
+            key={label}
+            aria-pressed={mode === label}
+            onClick={() => setMode(label)}
+          >
+            {label}
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="explain">
-        <h3>{stages[step][1]}</h3>
-        {stages[step][2]}
-      </div>
-      <button className="next" onClick={() => set((step + 1) % 4)}>
-        Next stage →
-      </button>
-    </div>
+      {routing ? (
+        <>
+          <label htmlFor="route-question">Try a question</label>
+          <select
+            id="route-question"
+            value={question}
+            onChange={(e) => setQuestion(Number(e.target.value))}
+          >
+            {routes.map(([label], i) => (
+              <option key={label} value={i}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <div className="flow" aria-live="polite">
+            <div>GitHub Copilot agent</div>
+            <i aria-hidden="true">↓</i>
+            <div>
+              {question === 3
+                ? "AWS knowledge lookup"
+                : "Fabric Data Agent · Lakehouse"}
+            </div>
+            <i aria-hidden="true">↓</i>
+            <strong>{route[1]}</strong>
+            <p>{route[2]}</p>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="chain">
+            {pipeline.map(([label], i) => (
+              <button
+                key={label}
+                onClick={() => setStep(i)}
+                aria-pressed={step === i}
+              >
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="map-info" aria-live="polite">
+            <strong>{pipeline[step][0]}</strong>
+            <p>{pipeline[step][1]}</p>
+          </div>
+          <button onClick={() => setStep((step + 1) % pipeline.length)}>
+            Next component →
+          </button>
+        </>
+      )}
+    </aside>
   );
 }
 function Research() {
@@ -151,7 +203,6 @@ export default function App() {
               {x}
             </a>
           ))}
-          <a href="/blog/">Writing</a>
         </nav>
         <button onClick={() => toggle(!dark)}>
           {dark ? "Light" : "Dark"} mode
@@ -207,7 +258,7 @@ export default function App() {
                 </p>
                 <small>{p.tech}</small>
                 <p>
-                  <a href={p.link || (i ? "#research" : "#top")}>
+                  <a href={p.link || (i ? "#research" : "#architecture")}>
                     {p.link
                       ? "View repository ↗"
                       : i

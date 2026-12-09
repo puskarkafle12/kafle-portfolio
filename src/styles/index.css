@@ -301,3 +301,104 @@ summary small {
     }
   }
 }
+.arch {
+  scroll-margin-top: 100px;
+  min-width: 0;
+  background: linear-gradient(140deg, #193e32, #10271f);
+  border: 1px solid #435e4e;
+}
+.arch h3 {
+  color: #f2fff6;
+  margin: 0 0 16px;
+}
+.switches {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.arch button {
+  color: #effbf3;
+  border-color: #779580;
+}
+.arch button[aria-pressed="true"] {
+  background: #dbfa88;
+  color: #142820;
+  border-color: #dbfa88;
+}
+.arch label {
+  display: block;
+  font-size: 13px;
+  color: #d2e7d9;
+  margin-bottom: 6px;
+}
+.arch select {
+  font: inherit;
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  color: #13281e;
+  background: #f4f7eb;
+}
+.flow {
+  text-align: center;
+  margin-top: 22px;
+}
+.flow > div,
+.flow > strong {
+  display: block;
+  background: #224837;
+  border: 1px solid #5b7b68;
+  padding: 10px;
+  border-radius: 6px;
+}
+.flow > strong {
+  border-color: #bbdc79;
+  color: #ddfa98;
+}
+.flow i {
+  font-style: normal;
+  color: #c5dcbb;
+}
+.flow p,
+.map-info p {
+  color: #e5f1e9;
+  font-size: 15px;
+  margin: 15px 0 0;
+  text-align: left;
+}
+.chain {
+  display: grid;
+  gap: 7px;
+  border-left: 1px solid #86aa92;
+  padding-left: 16px;
+  margin-left: 5px;
+}
+.chain button {
+  position: relative;
+  text-align: left;
+  border-radius: 5px;
+}
+.chain button:before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  left: -17px;
+  top: 50%;
+  border-top: 1px solid #86aa92;
+}
+.chain span {
+  margin-right: 14px;
+  font: 12px monospace;
+}
+.map-info {
+  margin: 15px 0;
+}
+.map-info p {
+  margin-top: 4px;
+}
+.arch select:focus-visible {
+  outline: 3px solid #dbfa88;
+}
+.arch .flow p {
+  min-height: 70px;
+}
