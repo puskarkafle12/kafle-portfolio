@@ -87,9 +87,10 @@ export const timelineData = [
     location: 'Kathmandu, Nepal',
     date: 'Feb 2023 - Aug 2025',
     bullets: [
-      'Built an ETL big-data engine from scratch using PySpark and algorithmic approaches (Tree, DFS, BFS) to preprocess healthcare data.',
-      "Automated Japanese press release generation by fine-tuning LLMs, integrating vector search, and implementing RAG architecture.",
-      'Developed Flask-based backend services and web scraping pipelines for reliable data acquisition and processing.',
+      'I built a Python and PySpark engine that transformed healthcare data for backend applications. For hierarchical records, I used depth-first and breadth-first traversal to work through the data.',
+      'I mapped and integrated data sources using Informatica, SSIS, and Azure Data Factory. In Airflow, I scheduled independent jobs to run concurrently, sequenced jobs with dependencies, and logged failures for investigation.',
+      'I developed a Japanese press-release drafting workflow that combined language-model fine-tuning with vector search over a custom database. My Flask service streamed the draft as it was generated and let users revise the prompt to request another version.',
+      'I built Flask and FastAPI services for data access and automated web data collection. My application work also included a TypeScript frontend and an Express.js backend connected to a database through an ORM.',
     ],
     stack:
       'PyTorch, TensorFlow, scikit-learn, Pandas, PySpark, Flask, FastAPI, AWS Glue, EC2, S3, MongoDB, MySQL',
@@ -101,9 +102,9 @@ export const timelineData = [
     location: 'Kathmandu, Nepal',
     date: 'Oct 2021 - Jan 2023',
     bullets: [
-      'Developed AI-based stock sentiment analysis pipelines using tokenization, lemmatization, and BERT embeddings.',
-      'Scraped real-time and historical financial news data using Beautiful Soup and Selenium.',
-      'Built FastAPI services for real-time prediction workflows and backend automation.',
+      'I built a sentiment-analysis system for individual stocks. I used Beautiful Soup and Selenium to collect both current and historical financial news for the prediction workflow.',
+      'I prepared article text by splitting it into tokens and reducing words to their base forms. I used BERT embeddings to represent the language in each article for the sentiment model.',
+      'I exposed predictions through FastAPI and connected the service to frontend applications so users could retrieve current results for a stock symbol.',
     ],
     stack: 'Python, Web Scraping, Pandas, BERT, Flask, scikit-learn',
   },
@@ -114,8 +115,9 @@ export const timelineData = [
     location: 'Kathmandu, Nepal',
     date: 'Jul 2021 - Aug 2021',
     bullets: [
-      'Taught elective Python and machine learning courses for final-year BCA students.',
-      'Conducted labs, clarified ML concepts, and guided hands-on programming assignments.',
+      'I taught elective Python and machine learning courses to final-year Bachelor of Computer Applications students in Kathmandu.',
+      'I led programming labs where students applied the concepts from class in Python. During exercises, I worked through their questions about both the machine learning method and the code implementing it.',
+      'I helped students debug their own programs during hands-on assignments, working with them on the specific errors they encountered.',
     ],
     stack: 'Python, Machine Learning, Mentorship',
   },

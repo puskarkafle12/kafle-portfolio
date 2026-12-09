@@ -406,6 +406,12 @@ export default function App() {
                     ask those questions in plain language.
                   </p>
                   <p>
+                    I built the AWS collection workflow in Lambda to combine EMR
+                    job history, CloudWatch activity, and pricing. Long runs saved
+                    checkpoints in S3 so processing could resume. I tracked failed
+                    runs separately to keep incomplete records out of the analysis.
+                  </p>
+                  <p>
                     I connected AWS activity and pricing records to a Microsoft
                     Fabric lakehouse and built routing for three specialists
                     covering spend, cluster operations, and optimization.
