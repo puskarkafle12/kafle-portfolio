@@ -11,6 +11,8 @@ body {
 }
 .page {
   --bg: #f8f7f0;
+  --panel: #fffef8;
+  color-scheme: light;
   --ink: #142820;
   --sub: #496259;
   --line: #bbc8be;
@@ -20,6 +22,8 @@ body {
 }
 .dark {
   --bg: #101b18;
+  --panel: #193229;
+  color-scheme: dark;
   --ink: #eff6ee;
   --sub: #bbd4c8;
   --line: #456156;
@@ -164,8 +168,8 @@ p {
   margin-bottom: 30px;
 }
 .console {
-  background: #122e26;
-  color: #f5fff6;
+  background: var(--panel);
+  color: var(--ink);
   padding: 6%;
   border-radius: 18px;
   box-shadow: 0 20px 48px #082b201c;
@@ -301,14 +305,33 @@ summary small {
     }
   }
 }
+.hero {
+  grid-template-columns: 1fr;
+  min-height: auto;
+}
+.ets-experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  scroll-margin-top: 100px;
+}
+.ets-experience > div > small {
+  color: var(--sub);
+}
+@media (max-width: 850px) {
+  .ets-experience {
+    grid-template-columns: 1fr;
+  }
+}
 .arch {
   scroll-margin-top: 100px;
   min-width: 0;
-  background: linear-gradient(140deg, #193e32, #10271f);
-  border: 1px solid #435e4e;
+  background: var(--panel);
+  border: 1px solid var(--line);
 }
 .arch h3 {
-  color: #f2fff6;
+  color: var(--ink);
   margin: 0 0 16px;
 }
 .switches {
@@ -317,18 +340,18 @@ summary small {
   margin: 0 0 22px;
 }
 .arch button {
-  color: #effbf3;
-  border-color: #779580;
+  color: var(--ink);
+  border-color: var(--line);
 }
 .arch button[aria-pressed="true"] {
-  background: #dbfa88;
-  color: #142820;
-  border-color: #dbfa88;
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 .arch label {
   display: block;
   font-size: 13px;
-  color: #d2e7d9;
+  color: var(--sub);
   margin-bottom: 6px;
 }
 .arch select {
@@ -336,8 +359,8 @@ summary small {
   width: 100%;
   padding: 10px;
   border-radius: 6px;
-  color: #13281e;
-  background: #f4f7eb;
+  color: var(--ink);
+  background: var(--bg);
 }
 .flow {
   text-align: center;
@@ -346,22 +369,22 @@ summary small {
 .flow > div,
 .flow > strong {
   display: block;
-  background: #224837;
-  border: 1px solid #5b7b68;
+  background: var(--bg);
+  border: 1px solid var(--line);
   padding: 10px;
   border-radius: 6px;
 }
 .flow > strong {
-  border-color: #bbdc79;
-  color: #ddfa98;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 .flow i {
   font-style: normal;
-  color: #c5dcbb;
+  color: var(--sub);
 }
 .flow p,
 .map-info p {
-  color: #e5f1e9;
+  color: var(--sub);
   font-size: 15px;
   margin: 15px 0 0;
   text-align: left;
@@ -369,7 +392,7 @@ summary small {
 .chain {
   display: grid;
   gap: 7px;
-  border-left: 1px solid #86aa92;
+  border-left: 1px solid var(--line);
   padding-left: 16px;
   margin-left: 5px;
 }
@@ -384,7 +407,7 @@ summary small {
   width: 16px;
   left: -17px;
   top: 50%;
-  border-top: 1px solid #86aa92;
+  border-top: 1px solid var(--line);
 }
 .chain span {
   margin-right: 14px;
@@ -397,7 +420,7 @@ summary small {
   margin-top: 4px;
 }
 .arch select:focus-visible {
-  outline: 3px solid #dbfa88;
+  outline: 3px solid var(--ink);
 }
 .arch .flow p {
   min-height: 70px;

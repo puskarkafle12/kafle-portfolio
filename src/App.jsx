@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { GITHUB_URL, LINKEDIN_URL, RESUME_FILENAME } from "@/config/site.js";
 import {
   featuredProjects,
@@ -176,10 +176,7 @@ function Research() {
 export default function App() {
   const [open, menu] = useState(false),
     [filter, set] = useState("All"),
-    [dark, toggle] = useState(() => localStorage.getItem("theme") === "dark");
-  useEffect(() => {
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
+    [dark, toggle] = useState(false);
   return (
     <div className={dark ? "page dark" : "page"} id="top">
       <header
@@ -221,14 +218,13 @@ export default function App() {
               verify. At ETS, I built a multi-agent system to explain AWS
               spending and identify idle compute.
             </p>
-            <a className="cta" href="#work">
-              View work ↓
+            <a className="cta" href="#ets-experience">
+              See my work at ETS ↓
             </a>{" "}
             <a download href={resumeUrl()}>
               Download résumé ↓
             </a>
           </div>
-          <Explorer />
         </section>
         <section id="work">
           <small>01 / Engineering</small>
@@ -263,7 +259,7 @@ export default function App() {
                       ? "View repository ↗"
                       : i
                         ? "See research ↓"
-                        : "Explore the architecture ↑"}
+                        : "Explore the architecture ↓"}
                   </a>
                 </p>
               </details>
@@ -274,26 +270,52 @@ export default function App() {
         <section id="experience">
           <small>03 / Background</small>
           <h2>Experience and education</h2>
-          {timelineData.map((e, i) => (
-            <details key={e.org}>
-              <summary>
-                {e.org}
-                <small>
-                  {e.title} · {e.date}
-                </small>
-              </summary>
-              {(i === 0
-                ? [
-                    "I built and evaluated the FinOps agent during my remote internship with Global Data & Analytics.",
-                    e.bullets[3],
-                  ]
-                : e.bullets
-              ).map((b) => (
-                <p key={b}>{b}</p>
-              ))}
-              <small>{e.stack}</small>
-            </details>
-          ))}
+          {timelineData.map((e) =>
+            e.org === "Educational Testing Service (ETS)" ? (
+              <article
+                key={e.org}
+                id="ets-experience"
+                className="ets-experience"
+              >
+                <div>
+                  <small>Global Data &amp; Analytics · Summer 2026</small>
+                  <h3>{e.org}</h3>
+                  <strong>{e.title}</strong>
+                  <p>
+                    When engineers reviewed an Amazon EMR cluster, they had to
+                    piece together what ran, how long it ran, and what it cost.
+                    During my internship, I built a FinOps agent that let them
+                    ask those questions in plain language.
+                  </p>
+                  <p>
+                    I connected AWS activity and pricing records to a Microsoft
+                    Fabric lakehouse and built routing for three specialists
+                    covering spend, cluster operations, and optimization.
+                  </p>
+                  <p>
+                    To test the agents, I asked the same question several ways
+                    and checked the answers against the source records. I used
+                    those results to refine retrieval, then demonstrated the
+                    system to engineers and leadership.
+                  </p>
+                </div>
+                <Explorer />
+              </article>
+            ) : (
+              <details key={e.org}>
+                <summary>
+                  {e.org}
+                  <small>
+                    {e.title} · {e.date}
+                  </small>
+                </summary>
+                {e.bullets.map((b) => (
+                  <p key={b}>{b}</p>
+                ))}
+                <small>{e.stack}</small>
+              </details>
+            ),
+          )}
         </section>
         <section id="contact">
           <small>04 / Contact</small>
