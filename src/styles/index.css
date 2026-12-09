@@ -425,6 +425,76 @@ summary small {
 .arch .flow p {
   min-height: 70px;
 }
+.switches,
+.model-picker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.model-stage {
+  display: grid;
+  place-items: center;
+  height: 230px;
+  overflow: hidden;
+  perspective: 750px;
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      ellipse at 50% 80%,
+      color-mix(in srgb, var(--sub) 18%, transparent),
+      transparent 65%
+    ),
+    var(--bg);
+}
+.model-stack {
+  width: 134px;
+  height: 112px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(var(--angle));
+}
+.model-layer {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--sub);
+  border-radius: 10px;
+  background: linear-gradient(125deg, var(--panel), var(--line));
+  box-shadow: 2px 3px 0 var(--sub);
+  transform: translateZ(var(--height));
+  display: flex;
+  align-items: flex-end;
+  padding: 6px 10px;
+  font: 16px monospace;
+}
+.model-layer.chosen {
+  background: #cfe991;
+  color: #142820;
+  border-color: #52762e;
+  box-shadow:
+    2px 3px 0 #52762e,
+    0 0 18px #85af4744;
+}
+.arch .model-angle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+.model-angle input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--ink);
+  height: 32px;
+}
+.model-picker button {
+  width: 44px;
+  padding: 6px;
+}
+.ets-experience h3 a {
+  margin: 0;
+  padding: 0;
+  text-decoration-thickness: 1px;
+}
 .research-preview {
   padding: clamp(18px, 2.2vw, 32px);
   border: 1px solid var(--line);

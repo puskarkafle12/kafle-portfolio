@@ -53,8 +53,54 @@ const routes = [
     "Routes general AWS service questions to official documentation.",
   ],
 ];
+function PipelineModel({ step, setStep }) {
+  const [angle, rotate] = useState(-28);
+  return (
+    <>
+      <div className="model-stage" aria-hidden="true">
+        <div className="model-stack" style={{ "--angle": angle + "deg" }}>
+          {pipeline.map(([name], i) => (
+            <div
+              key={name}
+              className={"model-layer" + (step === i ? " chosen" : "")}
+              style={{ "--height": (i - 2) * 32 + "px" }}
+            >
+              <span>{i + 1}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <label className="model-angle">
+        Rotate model{" "}
+        <input
+          type="range"
+          min="-75"
+          max="75"
+          value={angle}
+          onChange={(e) => rotate(Number(e.target.value))}
+        />
+      </label>
+      <div className="model-picker" aria-label="Pipeline components">
+        {pipeline.map(([name], i) => (
+          <button
+            key={name}
+            aria-label={name}
+            aria-pressed={step === i}
+            onClick={() => setStep(i)}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+      <div className="map-info" aria-live="polite">
+        <strong>{pipeline[step][0]}</strong>
+        <p>{pipeline[step][1]}</p>
+      </div>
+    </>
+  );
+}
 function Explorer() {
-  const [mode, setMode] = useState("Agent routing");
+  const [mode, setMode] = useState("3D model");
   const [step, setStep] = useState(0);
   const [question, setQuestion] = useState(0);
   const routing = mode === "Agent routing";
@@ -67,7 +113,7 @@ function Explorer() {
     >
       <h3>FinOps architecture</h3>
       <div className="switches">
-        {["Agent routing", "Data pipeline"].map((label) => (
+        {["3D model", "Agent routing", "Data pipeline"].map((label) => (
           <button
             key={label}
             aria-pressed={mode === label}
@@ -77,7 +123,9 @@ function Explorer() {
           </button>
         ))}
       </div>
-      {routing ? (
+      {mode === "3D model" ? (
+        <PipelineModel step={step} setStep={setStep} />
+      ) : routing ? (
         <>
           <label htmlFor="route-question">Try a question</label>
           <select
@@ -331,7 +379,16 @@ export default function App() {
               >
                 <div>
                   <small>Global Data &amp; Analytics · Summer 2026</small>
-                  <h3>{e.org}</h3>
+                  <h3>
+                    <a
+                      href="https://www.ets.org/"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Educational Testing Service official website (opens in a new tab)"
+                    >
+                      {e.org} ↗
+                    </a>
+                  </h3>
                   <strong>{e.title}</strong>
                   <p>
                     When engineers reviewed an Amazon EMR cluster, they had to
