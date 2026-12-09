@@ -181,26 +181,38 @@ export default function App() {
             </a>
           </div>
           <aside className="hero-note" aria-labelledby="profile-note">
-            <small>How I approach complex systems</small>
-            <h3 id="profile-note">
-              Useful AI starts with <em>trustworthy data.</em>
-            </h3>
-            <div className="hero-principles">
-              <div>
-                <span>01</span>
-                <strong>Ground the work</strong>
-                <p>Connect agents to records people can inspect.</p>
+            <div className="profile-card">
+              <div className="profile-card-top">
+                <small>Profile / 01</small>
+                <span>AI · DATA · RESEARCH</span>
               </div>
-              <div>
-                <span>02</span>
-                <strong>Route the question</strong>
-                <p>Give each specialist a clear responsibility.</p>
+              <h3 id="profile-note">
+                I build systems that make AI <em>accountable.</em>
+              </h3>
+              <p className="profile-summary">
+                I connect data pipelines, models, and decisions so complex work
+                can be inspected and improved.
+              </p>
+              <div className="hero-principles">
+                <div>
+                  <span>01</span>
+                  <strong>Agentic AI</strong>
+                  <p>Grounded multi-agent workflows.</p>
+                </div>
+                <div>
+                  <span>02</span>
+                  <strong>Data engineering</strong>
+                  <p>Cloud pipelines, ETL, and lakehouses.</p>
+                </div>
+                <div>
+                  <span>03</span>
+                  <strong>Research</strong>
+                  <p>Lightweight models and careful evaluation.</p>
+                </div>
               </div>
-              <div>
-                <span>03</span>
-                <strong>Test the answer</strong>
-                <p>Compare outputs with evidence before they ship.</p>
-              </div>
+              <a className="profile-link" href="#experience">
+                View experience <span>↘</span>
+              </a>
             </div>
           </aside>
         </section>
