@@ -133,8 +133,9 @@
               <p><strong>Data Operations Intern.</strong> I built a multi-agent system for AWS cost analysis and checked its answers against cluster records.</p>
               <details class="research-details experience-details">
                 <summary><span class="experience-more">View more</span><span class="experience-less">View less</span><span class="visually-hidden"> about ETS</span></summary>
-                <p>I built a pipeline that combined Amazon EMR activity, CloudWatch metrics, and AWS pricing data in a Microsoft Fabric lakehouse. I designed specialist agents for spend, cluster operations, and optimization.</p>
-                <p>I tested how answers changed when I rephrased questions, checked the results against the source records, and used what I found to improve retrieval. I presented the system and its validation findings to engineers and leadership.</p>
+                <p><strong>Collecting cluster evidence.</strong> I combined EMR configuration and job history with CloudWatch activity and AWS pricing. This gave engineers the context to compare what a cluster cost with how it was actually used.</p>
+                <p><strong>Making processing resumable.</strong> I divided cluster analysis into batches, checkpointed pending work in S3, and kept failed records separate. In Microsoft Fabric, I used a OneLake shortcut and notebook to validate incoming files and load new records into the lakehouse.</p>
+                <p><strong>Building and evaluating agents.</strong> I routed questions to specialists for spend, operations, and optimization. I checked answers against the lakehouse records and tested several phrasings of the same question to find inconsistencies. I used those findings to improve retrieval and demonstrated the system to engineers and leadership.</p>
               </details>
             </li>
             <li>
@@ -143,8 +144,9 @@
               <p><strong>Software Engineer.</strong> I built PySpark pipelines for healthcare data and a language-model workflow for drafting Japanese press releases.</p>
               <details class="research-details experience-details">
                 <summary><span class="experience-more">View more</span><span class="experience-less">View less</span><span class="visually-hidden"> about Deerhold</span></summary>
-                <p>I used Python and PySpark to transform hierarchical healthcare records for backend applications. I used Airflow to schedule dependent jobs and log failures for investigation.</p>
-                <p>I used vector search to retrieve context for Japanese press-release drafts. My Flask service streamed each draft and let users revise their prompt and generate another version.</p>
+                <p><strong>Healthcare data processing.</strong> I built a Python and PySpark engine to prepare healthcare records for backend applications. I used depth-first and breadth-first traversal to process hierarchical data and mapped sources with Informatica, SSIS, and Azure Data Factory.</p>
+                <p><strong>Pipeline orchestration.</strong> I used Airflow to run independent jobs concurrently, start dependent jobs in order, and log failures so they could be investigated.</p>
+                <p><strong>Japanese press-release drafting.</strong> I used vector search over a custom database to retrieve context for the language model. I built a Flask endpoint that streamed drafts and let users revise their prompt and generate another version.</p>
               </details>
             </li>
             <li>
@@ -153,8 +155,9 @@
               <p><strong>Associate Software Engineer.</strong> I used BERT embeddings to model stock sentiment from financial news and served predictions through FastAPI.</p>
               <details class="research-details experience-details">
                 <summary><span class="experience-more">View more</span><span class="experience-less">View less</span><span class="visually-hidden"> about Suga</span></summary>
-                <p>I collected current and historical financial news with Beautiful Soup and Selenium. I tokenized and lemmatized article text, then used BERT embeddings as inputs to the sentiment model.</p>
-                <p>I connected the FastAPI service to frontend applications so users could request current predictions for a stock symbol.</p>
+                <p><strong>News collection.</strong> I built scrapers with Beautiful Soup and Selenium to gather current and historical financial articles for a stock sentiment workflow.</p>
+                <p><strong>Text processing and modeling.</strong> I split article text into tokens, reduced words to their base forms, and used BERT embeddings to represent the language. The model used those representations to estimate sentiment for individual stock symbols.</p>
+                <p><strong>Serving predictions.</strong> I exposed predictions through FastAPI and connected the service to frontend applications so users could request results for a stock symbol.</p>
               </details>
             </li>
             <li>
@@ -163,7 +166,8 @@
               <p><strong>Python and Machine Learning Trainer.</strong> I taught final-year students and led hands-on programming labs.</p>
               <details class="research-details experience-details">
                 <summary><span class="experience-more">View more</span><span class="experience-less">View less</span><span class="visually-hidden"> about teaching</span></summary>
-                <p>I taught elective Python and machine learning courses to final-year Bachelor of Computer Applications students. In labs, I explained how concepts translated into code, guided exercises, and helped students debug their assignments.</p>
+                <p><strong>Teaching.</strong> I taught elective Python and machine learning courses to final-year Bachelor of Computer Applications students, explaining how the methods discussed in class translated into working Python code.</p>
+                <p><strong>Lab instruction.</strong> I led hands-on programming sessions and guided students through their assignments. When a program failed or produced an unexpected result, I helped students trace the problem in their own code and work through a correction.</p>
               </details>
             </li>
           </ul>

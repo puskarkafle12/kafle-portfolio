@@ -282,7 +282,33 @@ summary small {
 }
 @media (max-width: 600px) {
   .research-page {
-    --research-anchor-offset: 180px;
+    --research-anchor-offset: 20px;
+  }
+  .research-page header {
+    position: static;
+  }
+  .research-page header .research-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .research-page .research-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .research-page #research,
+  .research-page #language-models,
+  .research-page #academic-background,
+  .research-page #github-projects {
+    scroll-margin-top: var(--research-anchor-offset);
   }
   .research-page .publication-actions .cta {
     flex-basis: 100%;
