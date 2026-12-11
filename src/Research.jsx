@@ -187,22 +187,6 @@ export default function Research({ expanded = false }) {
       </article>
       {expanded && (
         <>
-          <article id="diabetes">
-            <small>Texas Tech University · Fall 2025</small>
-            <h3>Multimodal Type 2 diabetes prediction</h3>
-            <p>
-              I compared models for predicting Type 2 diabetes risk with
-              multimodal health data.
-            </p>
-            <ProjectDetails enabled>
-              <p>
-                I worked with Professor Victor Sheng and doctoral researchers to
-                prepare data, select features, and compare machine learning and
-                deep learning models. We examined whether combining multiple
-                types of health data could improve risk prediction.
-              </p>
-            </ProjectDetails>
-          </article>
           <article id="wildfire-smoke">
             <small>Computer vision project</small>
             <h3>Wildfire smoke classification and localization</h3>

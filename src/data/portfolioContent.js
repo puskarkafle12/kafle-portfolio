@@ -137,7 +137,6 @@ export const timelineData = [
     date: 'Aug 2025 - Dec 2025',
     bullets: [
       'Completed one semester of graduate coursework including Intelligent Systems and Deep Learning.',
-      'Conducted independent research on Type 2 Diabetes prediction using multimodal AI under Professor Victor Sheng.',
     ],
     stack: 'Intelligent Systems, Deep Learning, Research',
   },
