@@ -1,5 +1,6 @@
 import { featuredProjects } from "@/data/portfolioContent.js";
 import ruleExtrapolationPdf from "@/assets/Rule-Extrapolation-in-Language-Models.pdf?url";
+import wearableStressPdf from "@/assets/Sequence-to-Sequence-Stress-Prediction.pdf?url";
 
 export const scholar =
   "https://scholar.google.com/citations?hl=en&user=dfyvng4AAAAJ";
@@ -107,8 +108,8 @@ export default function Research({ expanded = false }) {
         <ProjectDetails enabled={expanded}>
           <div className="publication-actions" role="group" aria-label="Paper links">
             {expanded && (
-              <a className="cta" href={ruleExtrapolationPdf} download="Rule Extrapolation in Language Models.pdf">
-                Download PDF
+              <a className="cta" href={ruleExtrapolationPdf} target="_blank" rel="noopener noreferrer">
+                View PDF <span aria-hidden="true">↗</span>
               </a>
             )}
             <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5968414">Read on SSRN</a>
@@ -123,6 +124,11 @@ export default function Research({ expanded = false }) {
           Wearable Physiological Signals
         </h3>
         {expanded && <p>I model stress using physiological time series from wearable sensors.</p>}
+        {expanded && (
+          <a className="cta" href={wearableStressPdf} target="_blank" rel="noopener noreferrer">
+            View PDF <span aria-hidden="true">↗</span>
+          </a>
+        )}
         <ProjectDetails enabled={expanded}>
           <p>With Liyuan Gao and Victor S. Sheng</p>
         {expanded && (

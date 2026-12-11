@@ -143,8 +143,8 @@ export default function App() {
               <a className="cta" href={`${import.meta.env.BASE_URL}research/`}>
                 View research profile <span aria-hidden="true">↗</span>
               </a>
-              <a download href={resumeUrl()}>
-                Download résumé <span aria-hidden="true">↓</span>
+              <a href={resumeUrl()} target="_blank" rel="noopener noreferrer">
+                View résumé (PDF) <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
