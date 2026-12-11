@@ -113,7 +113,7 @@ export default function Research({ expanded = false }) {
             )}
             <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5968414">Read on SSRN</a>
             <a href="https://doi.org/10.2139/ssrn.5968414">DOI</a>
-            <a href={citation("u5HHmVD_uO8C")}>Google Scholar</a>
+            {!expanded && <a href={citation("u5HHmVD_uO8C")}>Google Scholar</a>}
           </div>
         </ProjectDetails>
       </article>
@@ -134,7 +134,7 @@ export default function Research({ expanded = false }) {
             and MAE by 19.72% in the project evaluation.
           </p>
         )}
-        <a href={citation("u-x6o8ySG0sC")}>Scholar entry</a>{" "}
+        {!expanded && <a href={citation("u-x6o8ySG0sC")}>Scholar entry</a>}{" "}
         <a href={featuredProjects[1].link}>Project code</a>
         </ProjectDetails>
       </article>

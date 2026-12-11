@@ -273,7 +273,8 @@ summary small {
 }
 .research-page #research,
 .research-page #language-models,
-.research-page #academic-background {
+.research-page #academic-background,
+.research-page #github-projects {
   scroll-margin-top: 124px;
 }
 #research-network-root {
@@ -396,6 +397,47 @@ summary small {
 .education-detail {
   grid-column: 2;
   grid-row: 1;
+}
+.research-project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.research-project-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.research-project-list li:last-child {
+  padding-bottom: 0;
+}
+.research-project-list h3 {
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 25px);
+}
+.research-project-list p {
+  grid-column: 1;
+  margin: 0;
+}
+.research-page .research-project-list a {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .research-project-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .research-page .research-project-list a {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 6px;
+  }
 }
 @media (max-width: 740px) {
   .research-education article {
