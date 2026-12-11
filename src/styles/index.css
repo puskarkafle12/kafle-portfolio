@@ -244,9 +244,29 @@ summary small {
   padding: 36px 0;
 }
 .research-page {
+  --research-anchor-offset: 124px;
   --research-gutter: clamp(20px, 5vw, 56px);
   --research-section-space: clamp(42px, 6vw, 80px);
   isolation: isolate;
+}
+.research-page #professional-experience {
+  scroll-margin-top: var(--research-anchor-offset);
+}
+#professional-experience li p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+#professional-experience li h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .research-page {
+    --research-anchor-offset: 180px;
+  }
+  .research-page .publication-actions .cta {
+    flex-basis: 100%;
+    justify-content: center;
+  }
 }
 .research-page .wrap {
   width: min(960px, calc(100% - 2 * var(--research-gutter)));
