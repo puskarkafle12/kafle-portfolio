@@ -6,77 +6,10 @@ import {
   timelineData,
 } from "@/data/portfolioContent.js";
 
+import Research from "./Research.jsx";
+
 const resumeUrl = () => `${import.meta.env.BASE_URL}${RESUME_FILENAME}`;
 
-const scholar = "https://scholar.google.com/citations?hl=en&user=dfyvng4AAAAJ";
-const citation = (id) =>
-  scholar + "&view_op=view_citation&citation_for_view=dfyvng4AAAAJ:" + id;
-
-function Research() {
-  return (
-    <section id="research">
-      <small>02 / Academic work</small>
-      <h2>Research</h2>
-      <a href={scholar}>Google Scholar profile ↗</a>
-      <article id="soil-models">
-        <small>
-          Prairie View A&amp;M University · Ongoing graduate research
-        </small>
-        <h3>Predicting soil carbon and nitrogen from field spectra</h3>
-        <p>
-          I compare lightweight neural networks with statistical models using
-          group-aware validation. My MobileNet evaluation reached R² of 0.94.
-          I’m also testing a custom CNN with conventional and diffusion-based
-          augmentation.
-        </p>
-      </article>
-      <article id="drought-forecasting">
-        <small>Prairie View A&amp;M University · Thesis research</small>
-        <h3>
-          Drought warnings under delayed weather data and geographic shift
-        </h3>
-        <p>
-          I’m studying rapid drought worsening across Texas county-week records
-          using U.S. Drought Monitor severity and NASA POWER weather inputs. The
-          current panel covers 254 counties from 2000 through 2025.
-        </p>
-        <p>
-          My experiments test how weather-data age and transfer to unseen
-          western counties affect warning quality, calibration, and false
-          positives. I use blocked time and geographic evaluation, persistence
-          and logistic baselines, boosted trees, ordinal losses, and uncertainty
-          intervals.
-        </p>
-        <small>
-          Exploratory thesis evidence · 171 model/configuration evaluations · 5
-          integrity tests passed
-        </small>
-      </article>
-      <article id="language-models">
-        <small>Texas Tech University · Group report on SSRN</small>
-        <h3>
-          Rule Extrapolation in Language Models: A Study of Compositional
-          Generalization on OOD Prompts
-        </h3>
-        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5968414">
-          Read on SSRN ↗
-        </a>{" "}
-        <a href="https://doi.org/10.2139/ssrn.5968414">DOI ↗</a>{" "}
-        <a href={citation("u5HHmVD_uO8C")}>Scholar entry ↗</a>
-      </article>
-      <article id="wearable-sensing">
-        <small>Unpublished manuscript</small>
-        <h3>
-          Sequence-to-Sequence Modeling for Stress Prediction from Multimodal
-          Wearable Physiological Signals
-        </h3>
-        <p>With Liyuan Gao and Victor S. Sheng</p>
-        <a href={citation("u-x6o8ySG0sC")}>Scholar entry ↗</a>{" "}
-        <a href={featuredProjects[1].link}>Project code ↗</a>
-      </article>
-    </section>
-  );
-}
 function EmployerLinks({ websites }) {
   if (!websites?.length) return null;
   return (
