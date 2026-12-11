@@ -89,19 +89,21 @@ export default function App() {
     [filter, set] = useState("All");
   return (
     <div className="page" id="top">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header
         ref={headerRef}
         onKeyDown={(e) => {
           if (e.key === "Escape") menu(false);
         }}
       >
-        <a href="#top" className="brand">
+        <a href="#top" className="brand" aria-label="Puskar Kafle home">
           PK<span>.</span>
         </a>
         <button
           className="menu"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
+          aria-controls="portfolio-nav"
           onClick={() => menu(!open)}
         >
           {open
@@ -110,7 +112,7 @@ export default function App() {
               "Menu"}{" "}
           <span aria-hidden="true">⌄</span>
         </button>
-        <nav className={open ? "show" : ""} onClick={() => menu(false)}>
+        <nav id="portfolio-nav" aria-label="Portfolio" className={open ? "show" : ""} onClick={() => menu(false)}>
           {sections.map((x) => (
             <a
               key={x}
@@ -124,7 +126,7 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="hero" data-enter>
           <div>
             <small>Prairie View, Texas / Graduate researcher</small>
@@ -137,12 +139,14 @@ export default function App() {
               verify. At ETS, I built a multi-agent system to explain AWS
               spending and identify idle compute.
             </p>
-            <a className="cta" href="#ets-experience">
-              See my work at ETS ↓
-            </a>{" "}
-            <a download href={resumeUrl()}>
-              Download résumé ↓
-            </a>
+            <div className="hero-actions">
+              <a className="cta" href={`${import.meta.env.BASE_URL}research/`}>
+                View research profile <span aria-hidden="true">↗</span>
+              </a>
+              <a download href={resumeUrl()}>
+                Download résumé <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
           <aside className="hero-note" aria-labelledby="profile-note">
             <h3 id="profile-note">Engineering and research</h3>

@@ -1,0 +1,120 @@
+import { useEffect, useRef } from "react";
+
+const width = 320;
+const height = 240;
+const layerTime = 1300;
+const restTime = 1100;
+const inputs = [0.9, -0.35, 0.6];
+
+const layers = [3, 5, 4, 2].map((count, column) =>
+  Array.from({ length: count }, (_, row) => ({
+    x: 22 + column * 92,
+    y: 120 + (row - (count - 1) / 2) * 43,
+    activation: column === 0 ? inputs[row] : 0,
+  })),
+);
+
+const edges = layers.slice(0, -1).map((layer, column) => {
+  const nextLayer = layers[column + 1];
+  const connections = layer.flatMap((from, row) =>
+    nextLayer.map((to, index) => {
+      const edge = {
+        from,
+        to,
+        weight: Math.sin((column + 1) * 11 + row * 7 + index * 3) * 0.65,
+      };
+      to.activation += from.activation * edge.weight;
+      return edge;
+    }),
+  );
+  for (const node of nextLayer) {
+    node.activation = Math.tanh(node.activation);
+  }
+  return connections;
+});
+
+const forwardEnds = edges.length * layerTime;
+const cycleTime = forwardEnds + restTime;
+const pulseColor = "#25769b";
+
+function drawDot(context, x, y, radius, color) {
+  context.fillStyle = color;
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fill();
+}
+
+export default function ResearchNetwork() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!context) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    context.scale(scale, scale);
+    let start;
+    let frame;
+
+    function draw(now) {
+      const elapsed = motion.matches ? forwardEnds : (now - start) % cycleTime;
+      const step = elapsed / layerTime;
+      const activeColumn = Math.floor(step);
+      const progress = step % 1;
+      const pulseOpacity = Math.min(progress, 1 - progress, 0.12) / 0.12;
+
+      context.clearRect(0, 0, width, height);
+      for (const [column, group] of edges.entries()) {
+        for (const { from, to, weight } of group) {
+          context.strokeStyle = "#527f6866";
+          context.beginPath();
+          context.moveTo(from.x, from.y);
+          context.lineTo(to.x, to.y);
+          context.stroke();
+          if (column !== activeColumn) continue;
+
+          const signal = Math.abs(weight * from.activation);
+          // Each pulse belongs to one edge and fades out before the next layer starts.
+          context.globalAlpha = pulseOpacity;
+          drawDot(
+            context,
+            from.x + (to.x - from.x) * progress,
+            from.y + (to.y - from.y) * progress,
+            1.3 + Math.min(signal * 5, 2.5),
+            pulseColor,
+          );
+          context.globalAlpha = 1;
+        }
+      }
+      for (const [column, layer] of layers.entries()) {
+        const active = column === activeColumn && elapsed < forwardEnds;
+        for (const { x, y, activation } of layer) {
+          drawDot(context, x, y, 3 + Math.abs(activation) * 2, active ? pulseColor : "#407c60");
+        }
+      }
+
+      if (!motion.matches) frame = requestAnimationFrame(draw);
+    }
+
+    function restart() {
+      cancelAnimationFrame(frame);
+      start = performance.now();
+      draw(start);
+    }
+
+    restart();
+    motion.addEventListener("change", restart);
+    return () => {
+      cancelAnimationFrame(frame);
+      motion.removeEventListener("change", restart);
+    };
+  }, []);
+
+  return (
+    <canvas className="research-network" ref={canvasRef} width={width} height={height} aria-hidden="true" />
+  );
+}
