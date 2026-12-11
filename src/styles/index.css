@@ -259,6 +259,27 @@ summary small {
 #professional-experience li h3 {
   overflow-wrap: anywhere;
 }
+.experience-details {
+  grid-column: 1 / -1;
+}
+.experience-details p + p {
+  margin-top: 12px;
+}
+.experience-less,
+.experience-details[open] .experience-more {
+  display: none;
+}
+.experience-details[open] .experience-less {
+  display: inline;
+}
+.experience-details .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 @media (max-width: 600px) {
   .research-page {
     --research-anchor-offset: 180px;
