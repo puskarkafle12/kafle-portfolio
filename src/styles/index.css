@@ -465,6 +465,9 @@ summary small {
   grid-column: 2;
   grid-row: 1;
 }
+.research-page .education-detail a {
+  margin-top: 12px;
+}
 .research-project-list {
   margin: 0;
   padding: 0;
