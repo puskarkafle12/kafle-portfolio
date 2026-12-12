@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const width = 320;
 const height = 240;
@@ -47,16 +47,6 @@ function drawDot(context, x, y, radius, color) {
 
 export default function ResearchNetwork() {
   const canvasRef = useRef(null);
-  const [playing, setPlaying] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = (event) => setPlaying(!event.matches);
-    motion.addEventListener("change", updatePreference);
-    return () => motion.removeEventListener("change", updatePreference);
-  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -71,7 +61,7 @@ export default function ResearchNetwork() {
     let frame;
 
     function draw(now) {
-      const elapsed = playing ? (now - start) % cycleTime : forwardEnds;
+      const elapsed = (now - start) % cycleTime;
       const backward = elapsed >= backwardStarts && elapsed < backwardEnds;
       const running = elapsed < forwardEnds || backward;
       const step = (backward ? elapsed - backwardStarts : elapsed) / layerTime;
@@ -114,19 +104,14 @@ export default function ResearchNetwork() {
         }
       }
 
-      if (playing) frame = requestAnimationFrame(draw);
+      frame = requestAnimationFrame(draw);
     }
 
     draw(start);
     return () => cancelAnimationFrame(frame);
-  }, [playing]);
+  }, []);
 
   return (
-    <div className="research-network">
-      <canvas ref={canvasRef} width={width} height={height} aria-hidden="true" />
-      <button type="button" onClick={() => setPlaying((active) => !active)}>
-        {playing ? "Pause network animation" : "Play network animation"}
-      </button>
-    </div>
+    <canvas className="research-network" ref={canvasRef} width={width} height={height} aria-hidden="true" />
   );
 }
