@@ -34,8 +34,9 @@ const edges = layers.slice(0, -1).map((layer, column) => {
 });
 
 const forwardEnds = edges.length * layerTime;
-const cycleTime = forwardEnds + restTime;
-const pulseColor = "#25769b";
+const backwardStarts = forwardEnds + 350;
+const backwardEnds = backwardStarts + forwardEnds;
+const cycleTime = backwardEnds + restTime;
 
 function drawDot(context, x, y, radius, color) {
   context.fillStyle = color;
@@ -62,9 +63,15 @@ export default function ResearchNetwork() {
 
     function draw(now) {
       const elapsed = motion.matches ? forwardEnds : (now - start) % cycleTime;
-      const step = elapsed / layerTime;
-      const activeColumn = Math.floor(step);
+      const backward = elapsed >= backwardStarts && elapsed < backwardEnds;
+      const running = elapsed < forwardEnds || backward;
+      const step = (backward ? elapsed - backwardStarts : elapsed) / layerTime;
+      const activeColumn = backward
+        ? edges.length - 1 - Math.floor(step)
+        : Math.floor(step);
       const progress = step % 1;
+      const position = backward ? 1 - progress : progress;
+      const pulseColor = backward ? "#cf4141" : "#25769b";
       const pulseOpacity = Math.min(progress, 1 - progress, 0.12) / 0.12;
 
       context.clearRect(0, 0, width, height);
@@ -75,15 +82,15 @@ export default function ResearchNetwork() {
           context.moveTo(from.x, from.y);
           context.lineTo(to.x, to.y);
           context.stroke();
-          if (column !== activeColumn) continue;
+          if (!running || column !== activeColumn) continue;
 
           const signal = Math.abs(weight * from.activation);
           // Each pulse belongs to one edge and fades out before the next layer starts.
           context.globalAlpha = pulseOpacity;
           drawDot(
             context,
-            from.x + (to.x - from.x) * progress,
-            from.y + (to.y - from.y) * progress,
+            from.x + (to.x - from.x) * position,
+            from.y + (to.y - from.y) * position,
             1.3 + Math.min(signal * 5, 2.5),
             pulseColor,
           );
@@ -91,7 +98,7 @@ export default function ResearchNetwork() {
         }
       }
       for (const [column, layer] of layers.entries()) {
-        const active = column === activeColumn && elapsed < forwardEnds;
+        const active = running && column === activeColumn + Number(backward);
         for (const { x, y, activation } of layer) {
           drawDot(context, x, y, 3 + Math.abs(activation) * 2, active ? pulseColor : "#407c60");
         }
