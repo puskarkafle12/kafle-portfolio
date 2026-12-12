@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const width = 320;
 const height = 240;
-const layerTime = 1300;
-const restTime = 1100;
+const layerTime = 650;
+const restTime = 700;
 const inputs = [0.9, -0.35, 0.6];
 
 const layers = [3, 5, 4, 2].map((count, column) =>
@@ -34,7 +34,7 @@ const edges = layers.slice(0, -1).map((layer, column) => {
 });
 
 const forwardEnds = edges.length * layerTime;
-const backwardStarts = forwardEnds + 350;
+const backwardStarts = forwardEnds + 220;
 const backwardEnds = backwardStarts + forwardEnds;
 const cycleTime = backwardEnds + restTime;
 
@@ -47,22 +47,31 @@ function drawDot(context, x, y, radius, color) {
 
 export default function ResearchNetwork() {
   const canvasRef = useRef(null);
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = (event) => setPlaying(!event.matches);
+    motion.addEventListener("change", updatePreference);
+    return () => motion.removeEventListener("change", updatePreference);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!context) return;
 
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * scale;
     canvas.height = height * scale;
     context.scale(scale, scale);
-    let start;
+    const start = performance.now();
     let frame;
 
     function draw(now) {
-      const elapsed = motion.matches ? forwardEnds : (now - start) % cycleTime;
+      const elapsed = playing ? (now - start) % cycleTime : forwardEnds;
       const backward = elapsed >= backwardStarts && elapsed < backwardEnds;
       const running = elapsed < forwardEnds || backward;
       const step = (backward ? elapsed - backwardStarts : elapsed) / layerTime;
@@ -77,12 +86,13 @@ export default function ResearchNetwork() {
       context.clearRect(0, 0, width, height);
       for (const [column, group] of edges.entries()) {
         for (const { from, to, weight } of group) {
-          context.strokeStyle = "#527f6866";
+          const active = running && column === activeColumn;
+          context.strokeStyle = active && backward ? "#cf414188" : "#527f6866";
           context.beginPath();
           context.moveTo(from.x, from.y);
           context.lineTo(to.x, to.y);
           context.stroke();
-          if (!running || column !== activeColumn) continue;
+          if (!active) continue;
 
           const signal = Math.abs(weight * from.activation);
           // Each pulse belongs to one edge and fades out before the next layer starts.
@@ -104,24 +114,19 @@ export default function ResearchNetwork() {
         }
       }
 
-      if (!motion.matches) frame = requestAnimationFrame(draw);
+      if (playing) frame = requestAnimationFrame(draw);
     }
 
-    function restart() {
-      cancelAnimationFrame(frame);
-      start = performance.now();
-      draw(start);
-    }
-
-    restart();
-    motion.addEventListener("change", restart);
-    return () => {
-      cancelAnimationFrame(frame);
-      motion.removeEventListener("change", restart);
-    };
-  }, []);
+    draw(start);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
 
   return (
-    <canvas className="research-network" ref={canvasRef} width={width} height={height} aria-hidden="true" />
+    <div className="research-network">
+      <canvas ref={canvasRef} width={width} height={height} aria-hidden="true" />
+      <button type="button" onClick={() => setPlaying((active) => !active)}>
+        {playing ? "Pause network animation" : "Play network animation"}
+      </button>
+    </div>
   );
 }

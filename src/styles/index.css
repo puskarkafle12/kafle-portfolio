@@ -353,8 +353,18 @@ summary small {
   width: min(37%, 350px);
   height: auto;
   margin: 0 0 12px 24px;
-  opacity: 1;
-  pointer-events: none;
+  text-align: center;
+}
+.research-network canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.research-network button {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--panel);
 }
 .research-page .research-details {
   margin: 10px 0 0;
